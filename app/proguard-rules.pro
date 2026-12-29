@@ -1,0 +1,3 @@
+-keep class top.niunaijun.blackbox.** { *; }
+-keep class black.** { *; }
+-keep class com.nexapad.app.** { *; }

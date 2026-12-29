@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NexaPad Sandbox</string>
+    <string name="notif_channel_name">NexaPad Overlay</string>
+    <string name="notif_title">NexaPad Mapper Active</string>
+    <string name="notif_body">Floating virtual keymapper is ready</string>
+</resources>
