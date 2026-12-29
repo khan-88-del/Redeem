@@ -9,8 +9,24 @@ import top.niunaijun.blackbox.utils.BzFileUtils;
 
 
 public class BEnvironment {
-    private static final File sVirtualRoot = new File(BlackBoxCore.getContext().getCacheDir().getParent(), "blackbox");
-    private static final File sExternalVirtualRoot = BlackBoxCore.getContext().getExternalFilesDir("blackbox");
+    private static final File sVirtualRoot = resolveCanonical(
+            new File(BlackBoxCore.getContext().getCacheDir().getParent(), "blackbox"));
+    private static final File sExternalVirtualRoot = resolveCanonical(
+            BlackBoxCore.getContext().getExternalFilesDir("blackbox"));
+
+    private static File resolveCanonical(File file) {
+        if (file == null) {
+            return null;
+        }
+        try {
+            if (!file.exists()) {
+                file.mkdirs();
+            }
+            return file.getCanonicalFile();
+        } catch (java.io.IOException ignored) {
+            return file.getAbsoluteFile();
+        }
+    }
 
     public static File JUNIT_JAR = new File(getCacheDir(), "junit.apk");
     public static File EMPTY_JAR = new File(getCacheDir(), "empty.apk");

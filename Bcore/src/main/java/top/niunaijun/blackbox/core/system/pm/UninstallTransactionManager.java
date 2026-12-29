@@ -315,7 +315,14 @@ public final class UninstallTransactionManager {
         private void validateDirectoryPath() throws IOException {
             File absolute = directory.getAbsoluteFile();
             if (!absolute.equals(absolute.getCanonicalFile())) {
-                throw new IOException("Unsafe uninstall journal directory: " + directory);
+                // Allow OS-level /data/user/0 -> /data/data symlink as long as the leaf dir itself is not a symlink
+                if (BzFileUtils.isSymlink(absolute)) {
+                    throw new IOException("Unsafe uninstall journal directory: " + directory);
+                }
+                File parent = absolute.getParentFile();
+                if (parent != null && BzFileUtils.isSymlink(parent)) {
+                    throw new IOException("Unsafe uninstall journal directory parent: " + directory);
+                }
             }
         }
 
