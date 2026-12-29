@@ -56,8 +56,8 @@ public class BlackBoxSystem {
 
         if (!mServicesInitialized) {
             mServices.addAll(Arrays.asList(
-                    BPackageManagerService.get(),
                     BUserManagerService.get(),
+                    BPackageManagerService.get(),
                     BActivityManagerService.get(),
                     BJobManagerService.get(),
                     BStorageManagerService.get(),
@@ -70,7 +70,12 @@ public class BlackBoxSystem {
         }
 
         while (mReadyServiceCount < mServices.size()) {
-            mServices.get(mReadyServiceCount).systemReady();
+            ISystemService svc = mServices.get(mReadyServiceCount);
+            try {
+                svc.systemReady();
+            } catch (Throwable t) {
+                Log.e("BlackBoxSystem", "Service systemReady failed: " + svc.getClass().getSimpleName(), t);
+            }
             mReadyServiceCount++;
         }
 

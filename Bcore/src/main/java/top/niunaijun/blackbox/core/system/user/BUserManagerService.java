@@ -78,6 +78,9 @@ public class BUserManagerService extends IBUserManagerService.Stub implements IS
             throw new IllegalArgumentException("A real user ID must be non-negative: " + userId);
         }
         synchronized (mUserLock) {
+            if (!mUserInfoLoaded || !mDeletionJournal.isLoaded()) {
+                systemReady();
+            }
             requireUserInfoLoaded();
             requireDeletionJournalLoaded();
             if (mDeletingUsers.contains(userId) || mDeletionJournal.contains(userId)) {

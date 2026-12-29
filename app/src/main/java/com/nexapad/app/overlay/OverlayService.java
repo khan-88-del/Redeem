@@ -271,8 +271,10 @@ public final class OverlayService extends Service {
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
                 PixelFormat.TRANSLUCENT);
         iconLp.gravity = Gravity.TOP | Gravity.START;
-        iconLp.x = clamp(prefs.getOrbX(GlassTheme.dp(this, 18f)), 0, Math.max(0, dm.widthPixels - orbSize));
-        iconLp.y = clamp(prefs.getOrbY(GlassTheme.dp(this, 96f)), 0, Math.max(0, dm.heightPixels - orbSize));
+        int defOrbX = Math.max(0, dm.widthPixels - orbSize - GlassTheme.dp(this, 12f));
+        int defOrbY = Math.round(dm.heightPixels * 0.56f);
+        iconLp.x = clamp(prefs.getOrbX(defOrbX), 0, Math.max(0, dm.widthPixels - orbSize));
+        iconLp.y = clamp(prefs.getOrbY(defOrbY), 0, Math.max(0, dm.heightPixels - orbSize));
 
         iconView = new FloatingIconView(this);
         iconView.setLocked(profile.locked);

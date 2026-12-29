@@ -93,7 +93,22 @@ public final class MainActivity extends Activity {
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         int hPad = GlassTheme.dp(this, GlassTheme.isTvDevice(this) ? 28f : 16f);
-        content.setPadding(hPad, GlassTheme.dp(this, 26f), hPad, GlassTheme.dp(this, 36f));
+        int baseTop = GlassTheme.dp(this, 24f);
+        int baseBottom = GlassTheme.dp(this, 36f);
+        content.setPadding(hPad, baseTop, hPad, baseBottom);
+        if (Build.VERSION.SDK_INT >= 30) {
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
+                android.graphics.Insets sys = insets.getInsets(
+                        android.view.WindowInsets.Type.systemBars()
+                                | android.view.WindowInsets.Type.displayCutout());
+                content.setPadding(
+                        hPad + sys.left,
+                        Math.max(baseTop, sys.top + GlassTheme.dp(this, 10f)),
+                        hPad + sys.right,
+                        baseBottom + sys.bottom);
+                return insets;
+            });
+        }
         scroll.addView(content);
         root.addView(scroll, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

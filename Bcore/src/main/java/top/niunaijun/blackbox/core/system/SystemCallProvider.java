@@ -46,6 +46,7 @@ public class SystemCallProvider extends ContentProvider {
         try {
             Slog.d(TAG, "call: " + method + ", " + extras);
             if ("VM".equals(method)) {
+                BlackBoxSystem.getSystem().startup();
                 Bundle bundle = new Bundle();
                 if (extras != null) {
                     String name = extras.getString("_B_|_server_name_");
